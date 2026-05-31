@@ -2,6 +2,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
 import { motion } from 'framer-motion';
+import { API_URL } from '../config/api';
 import './AdminDashboard.css';
 
 const AdminDashboard = () => {
@@ -39,9 +40,9 @@ const AdminDashboard = () => {
   const fetchData = async () => {
     try {
       const [progRes, audRes, vidRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/programs'),
-        axios.get('http://localhost:5000/api/audio'),
-        axios.get('http://localhost:5000/api/video')
+        axios.get(`${API_URL}/api/programs`),
+        axios.get(`${API_URL}/api/audio`),
+        axios.get(`${API_URL}/api/video`)
       ]);
       setProgramsList(progRes.data);
       setAudiosList(audRes.data);
@@ -100,10 +101,10 @@ const AdminDashboard = () => {
     setLoading(true);
     try {
       if (editingId) {
-        await axios.put(`http://localhost:5000/api/programs/${editingId}`, programForm, getAuthConfig());
+        await axios.put(`${API_URL}/api/programs/${editingId}`, programForm, getAuthConfig());
         setMessage('Program updated successfully!');
       } else {
-        await axios.post('http://localhost:5000/api/programs', programForm, getAuthConfig());
+        await axios.post(`${API_URL}/api/programs`, programForm, getAuthConfig());
         setMessage('Program added successfully!');
       }
       resetForms();
@@ -132,10 +133,10 @@ const AdminDashboard = () => {
         }
       };
       if (editingId) {
-        await axios.put(`http://localhost:5000/api/audio/${editingId}`, formData, config);
+        await axios.put(`${API_URL}/api/audio/${editingId}`, formData, config);
         setMessage('Audio updated successfully!');
       } else {
-        await axios.post('http://localhost:5000/api/audio', formData, config);
+        await axios.post(`${API_URL}/api/audio`, formData, config);
         setMessage('Audio added successfully!');
       }
       resetForms();
@@ -151,10 +152,10 @@ const AdminDashboard = () => {
     setLoading(true);
     try {
       if (editingId) {
-        await axios.put(`http://localhost:5000/api/video/${editingId}`, videoForm, getAuthConfig());
+        await axios.put(`${API_URL}/api/video/${editingId}`, videoForm, getAuthConfig());
         setMessage('Video updated successfully!');
       } else {
-        await axios.post('http://localhost:5000/api/video', videoForm, getAuthConfig());
+        await axios.post(`${API_URL}/api/video`, videoForm, getAuthConfig());
         setMessage('Video added successfully!');
       }
       resetForms();
@@ -189,7 +190,7 @@ const AdminDashboard = () => {
   const handleDelete = async (type, id) => {
     if (!window.confirm('Are you sure you want to delete this item?')) return;
     try {
-      await axios.delete(`http://localhost:5000/api/${type}/${id}`, getAuthConfig());
+      await axios.delete(`${API_URL}/api/${type}/${id}`, getAuthConfig());
       setMessage('Item deleted successfully!');
       fetchData();
     } catch (error) {

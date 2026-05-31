@@ -3,6 +3,7 @@ import axios from 'axios';
 import { motion } from 'framer-motion';
 import { Calendar, MapPin } from 'lucide-react';
 import hazratImg from '../assets/hazrat.png';
+import { API_URL } from '../config/api';
 import './Home.css';
 
 const Home = () => {
@@ -12,7 +13,7 @@ const Home = () => {
   useEffect(() => {
     const fetchPrograms = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/programs');
+        const res = await axios.get(`${API_URL}/api/programs`);
         setPrograms(res.data);
       } catch (error) {
         console.error('Error fetching programs:', error);

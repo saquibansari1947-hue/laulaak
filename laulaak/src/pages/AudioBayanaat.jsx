@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 import { Headphones, Download } from 'lucide-react';
+import { API_URL } from '../config/api';
 import './AudioBayanaat.css';
 
 const AudioBayanaat = () => {
@@ -13,7 +14,7 @@ const AudioBayanaat = () => {
   useEffect(() => {
     const fetchAudios = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/audio');
+        const res = await axios.get(`${API_URL}/api/audio`);
         setAudios(res.data);
       } catch (error) {
         console.error('Error fetching audios:', error);

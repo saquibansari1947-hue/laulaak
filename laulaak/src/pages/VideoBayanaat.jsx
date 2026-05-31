@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
+import { API_URL } from '../config/api';
 import './VideoBayanaat.css';
 
 const VideoBayanaat = () => {
@@ -12,7 +13,7 @@ const VideoBayanaat = () => {
   useEffect(() => {
     const fetchVideos = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/video');
+        const res = await axios.get(`${API_URL}/api/video`);
         setVideos(res.data);
       } catch (error) {
         console.error('Error fetching videos:', error);
