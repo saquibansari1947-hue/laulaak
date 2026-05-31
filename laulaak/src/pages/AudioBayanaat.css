@@ -1,0 +1,121 @@
+.audio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.audio-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.audio-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.audio-icon {
+  background-color: var(--color-green);
+  color: var(--color-gold);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.audio-info h3 {
+  margin-bottom: 0.25rem;
+}
+
+.audio-speaker {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.audio-date {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.audio-player-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.custom-audio-player {
+  height: 40px;
+  border-radius: 20px;
+}
+
+.custom-audio-player::-webkit-media-controls-panel {
+  background-color: #222;
+}
+
+.custom-audio-player::-webkit-media-controls-current-time-display,
+.custom-audio-player::-webkit-media-controls-time-remaining-display {
+  color: var(--color-gold);
+}
+
+.download-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+
+@media (max-width: 768px) {
+  .audio-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .audio-player-container {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .custom-audio-player {
+    width: 100%;
+  }
+}
+
+/* Filter Styles */
+.public-filter-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filter-input {
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-bg-light);
+  color: var(--color-text);
+  min-width: 250px;
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: var(--color-gold);
+}
+
+.clear-btn {
+  padding: 0.75rem 1.5rem;
+}
